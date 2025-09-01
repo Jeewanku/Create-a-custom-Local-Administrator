@@ -1,0 +1,13 @@
+$Username = "LocalAdmin" # Change to desired username
+$Password = ConvertTo-SecureString "Net@admin$1" -AsPlainText -Force # Replace with a secure password
+$Description = "Local Admin Account created via Intune"
+# Check if the user already exists
+if (-not (Get-LocalUser -Name $Username -ErrorAction SilentlyContinue)) {
+ # Create the local user account
+ New-LocalUser -Name $Username -Password $Password -FullName $Username -Description $Description -PasswordNeverExpires
+ # Add the user to the Administrators group
+ Add-LocalGroupMember -Group "Administrators" -Member $Username
+ Write-Output "Local admin account '$Username' created and added to Administrators group."
+} else {
+ Write-Output "Local admin account '$Username' already exists."
+}
